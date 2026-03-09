@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>LuanZinxFull</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+text-align:center;
+background:black;
+overflow:hidden;
+}
+
+/* GALÁXIA */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:200%;
+height:200%;
+background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564");
+background-size:cover;
+animation:space 80s linear infinite;
+opacity:0.4;
+}
+
+@keyframes space{
+0%{transform:translate(0,0)}
+100%{transform:translate(-40%,-40%)}
+}
+
+/* LOGIN */
+
+#login{
+margin-top:200px;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#008cff;
+color:white;
+}
+
+.hidden{
+display:none;
+}
+
+/* PAINEL */
+
+#painel{
+margin-top:100px;
+}
+
+/* SLIDER */
+
+.slider{
+width:300px;
+}
+
+/* CHAT */
+
+#chatBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+font-size:25px;
+background:#008cff;
+color:white;
+border-radius:50%;
+width:60px;
+height:60px;
+}
+
+#chatBox{
+position:fixed;
+bottom:100px;
+right:20px;
+width:260px;
+background:#111;
+padding:15px;
+border-radius:15px;
+}
+
+/* ADMIN */
+
+#adminPanel{
+position:fixed;
+top:20px;
+left:20px;
+background:#111;
+padding:15px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<h2>Digite sua Key</h2>
+
+<input id="keyInput" placeholder="Coloque sua key">
+<br><br>
+<button onclick="verificarKey()">Entrar</button>
+
+</div>
+
+<!-- PAINEL -->
+
+<div id="painel" class="hidden">
+
+<h1>Painel Ativo</h1>
+
+<h3>Controle FOV</h3>
+
+<input type="range" min="0" max="30" value="10" class="slider" id="fovSlider">
+
+<p>FOV: <span id="fovValue">10</span></p>
+
+<button onclick="ativar()">Ativar</button>
+
+</div>
+
+<!-- BOTÃO CHAT -->
+
+<button id="chatBtn">💬</button>
+
+<div id="chatBox" class="hidden">
+
+<h3>Conversar com dono</h3>
+<p>Dono: luanzinxfulldono</p>
+
+<input id="msg" placeholder="Digite mensagem">
+<button onclick="enviar()">Enviar</button>
+
+<div id="chat"></div>
+
+</div>
+
+<!-- ADMIN -->
+
+<div id="adminPanel" class="hidden">
+
+<h3>Painel do Dono</h3>
+
+<button onclick="gerarKey()">Gerar Key</button>
+
+<p id="novaKey"></p>
+
+</div>
+
+<script>
+
+/* KEYS */
+
+let keys = ["LUAN123","VIP456"]
+
+let dono = "DONO999"
+
+/* VERIFICAR KEY */
+
+function verificarKey(){
+
+let key = document.getElementById("keyInput").value
+
+if(keys.includes(key)){
+
+document.getElementById("login").style.display="none"
+document.getElementById("painel").classList.remove("hidden")
+
+}
+
+else if(key === dono){
+
+document.getElementById("login").style.display="none"
+document.getElementById("painel").classList.remove("hidden")
+document.getElementById("adminPanel").classList.remove("hidden")
+
+}
+
+else{
+
+alert("Key inválida")
+
+}
+
+}
+
+/* GERAR KEY */
+
+function gerarKey(){
+
+let nova = "KEY"+Math.floor(Math.random()*99999)
+
+keys.push(nova)
+
+document.getElementById("novaKey").innerText="Nova Key: "+nova
+
+}
+
+/* SLIDER */
+
+let slider = document.getElementById("fovSlider")
+let output = document.getElementById("fovValue")
+
+slider.oninput = function(){
+
+output.innerHTML = this.value
+
+}
+
+/* ATIVAR */
+
+function ativar(){
+
+alert("Funções ativadas")
+
+}
+
+/* CHAT */
+
+let chatBtn = document.getElementById("chatBtn")
+let chatBox = document.getElementById("chatBox")
+
+chatBtn.onclick = () =>{
+
+chatBox.classList.toggle("hidden")
+
+}
+
+function enviar(){
+
+let msg = document.getElementById("msg").value
+
+let chat = document.getElementById("chat")
+
+chat.innerHTML += "<p>Você: "+msg+"</p>"
+
+document.getElementById("msg").value=""
+
+}
+
+</script>
+
+</body>
+</html>
